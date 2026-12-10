@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Bell } from "lucide-react";
 import { getSession } from "@/lib/auth";
 import { MobileMenu } from "./MobileMenu";
+import { InstallApp } from "./InstallApp";
 
 export async function Navbar() {
   const { supabase, profile } = await getSession();
@@ -16,6 +17,7 @@ export async function Navbar() {
     if (profile.global_role === "sub_admin" || profile.global_role === "super_admin") links.push({ href: "/manage", label: "My Venue" });
     if (profile.global_role === "super_admin") links.push({ href: "/admin", label: "Admin" });
   }
+  links.push({ href: "/help", label: "Help" });
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
@@ -30,6 +32,7 @@ export async function Navbar() {
           ))}
         </div>
         <div className="flex items-center gap-2">
+          <InstallApp />
           {profile ? (
             <>
               <Link href="/notifications" className="btn-ghost relative" aria-label={`Notifications (${unread} unread)`}>

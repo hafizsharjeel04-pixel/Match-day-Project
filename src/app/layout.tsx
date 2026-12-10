@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Navbar } from "@/components/Navbar";
 import { isConfigured } from "@/lib/supabase/env";
 import "./globals.css";
@@ -6,6 +6,14 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "MatchDay — Find a Turf. Build Your Squad. Play More.", template: "%s · MatchDay" },
   description: "Book sports venues in Karachi, build your squad, organise matches and track RSVPs.",
+  applicationName: "MatchDay",
+  appleWebApp: { capable: true, title: "MatchDay", statusBarStyle: "default" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#039855",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
